@@ -1024,7 +1024,7 @@
         } else {
           btn.classList.add("wrong");
           feedback.style.color = MAGENTA;
-          feedback.textContent = "🤔 Not quite! Remember, the electrons are already inside the wire.";
+          feedback.textContent = "uh oh.... dont worry you'll get it later";
           SoundFX.playQuiz(false);
         }
       });
