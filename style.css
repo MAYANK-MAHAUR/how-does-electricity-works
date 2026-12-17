@@ -78,4 +78,116 @@ body{
 .cartoon-title{
     margin: 0 auto 1rem;
     max-width: 18ch;
+    font: 400 3.6rem/1.08 var(--font-heading);
+    color: #fff;
+    -webkit-text-stroke: 0.14em var(--blue);
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 var(--navy);
 }
+
+.hero-subtitle{
+    margin: 0 auto 1.8rem;
+    max-width: 42ch;
+    font-size: 1.12rem;
+    font-weight: 500;
+    background: #fff;
+    padding: 0.95rem 1.3rem;
+    border: 3px solid var(--ink);
+    border-radius: 1rem;
+    box-shadow: 0 5px 0 var(--ink);
+}
+
+/* Chapter cards */
+.main-stack { display: flex; flex-direction: column; gap: 2.25rem; padding-bottom: 4rem;}
+
+.card{
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 1.5rem;
+    padding: 1.85rem;
+    box-shadow: 0 8px 0 var(--ink);
+}
+
+.chapter-tag{
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.22rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: var(--sky-blue);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+}
+
+.card h2 { margin: 0 0 0 0.5rem; font: 400 2rem/1.15 var(--font-heading); color: var(--navy);}
+.lead { margin: 0 0 1.25rem; font-size: 1.05rem; font-weight: 500;}
+
+/* Buttons */
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.15rem;
+    font: 700 0.98rem var(--font-body);
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 0 var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover, .sound-pill:hover {transform: translateY(-2px);}
+.btn:active, .sound-pill:active {transform: translateY(3px); box-shadow: 0 1px 0 var(--ink);}
+
+.btn-big { font-size: 1.1rem; padding: 0.85rem 1.6rem;}
+.btn-primary, .btn-magenta {background: var(--magenta); color: #fff;}
+.btn-outline {background: var(--soft-bg);}
+.btn-chip {padding: 0.48rem 0.9rem; font-size: 0.9rem;}
+.btn-chip.active {background: var(--yellow);}
+
+.myth-controls-grid {display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.9rem; margin-bottom: 1rem;}
+.control-box {display: flex; flex-direction: column; gap: 0.55rem;}
+.control-label {font-size: 0.86rem; font-weight: 700; color: var(--navy);}
+.control-buttons, .controls-bar, .picker-buttons, .quiz-options {display: flex; flex-wrap: wrap; gap: 0.65rem;}
+.controls-bar {align-items: center; margin-bottom: 1rem;}
+.btn-toggle {flex: 1 1 120px;}
+
+.btn-myth:hover {background: #ffe3ec;}
+.btn-myth.active {background: var(--magenta); color: #fff}
+.btn-reality:hover {background: #dff1ff;}
+.btn-reality.active { background: var(--sky-blue); color: #fff;}
+
+.btn-switch {justify-content: flex-start; gap: 0.7rem}
+.btn-switch.on {background: var(--green);}
+.btn-switch.on:hover {background: #9fd36e;}
+.btn-switch.off {background: #e9eef5;}
+
+.switch-track {position: relative; width: 44px; height: 24px; background: var(--ink); border-radius: 999px; flex-shrink: 0;}
+.switch-knob {
+    position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    background: #fff; border-radius: 50%;
+    transition: transform 0.15s ease;
+}
+.btn-switch.on .switch-knob {transform: translateX(20px); background: var(--yellow);}
+
+.status-pill {
+    margin-left: auto;
+    padding: 0.45rem 0.9rem;
+    background: var(--soft-bg);
+    border: 2px dashed var(--blue);
+    border-radius: 0.8rem;
+    font-size: 0.92rem;
+}
+
+
+.site-footer {text-align: center; padding: 0 0 2.5rem; color: var(--navy); font-weight: 600; font-size: 0.95rem;}
+.site-footer a {color: var(--blue); font-weight: 700;}
+
