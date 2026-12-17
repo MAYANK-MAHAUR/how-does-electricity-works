@@ -18,6 +18,8 @@ so i made a cartoon walkthrough where u can flip switches, poke electrons, spin 
 - voltage playground = drag voltage 0 to 240v on a night light, lamp or toaster (push too hard and it pops lol)
 - quick brain check = 3 short questions at the end
 
+![alt text](image.png)
+
 ## run it
 
 just open `index.html` in ur browser or run:
