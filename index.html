@@ -1,70 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width-device-width", initial-scale="1.0" />
-    <title>How Does Electricity Work?</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com/" />
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
-    <link href="https://fonts.googleapis.com/css2? family=Instrument+Sans:wght@400;500;600;700&family=Tilt+Warp&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Does Electricity Work?</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffd166' stroke='%23191726' stroke-width='5'/%3E%3Cpath d='M35 12 19 35h12l-4 17 18-24H33z' fill='%23e11970' stroke='%23191726' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Tilt+Warp&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header class="sky-hero">
-        <div class="cloud cloud-1" aria-hidden="true"></div>
-        <div class="cloud cloud-2" aria-hidden="true"></div>
-        <div class="cloud cloud-3" aria-hidden="true"></div>
-        <div class="container hero-inner">
-            <h1 class="cartoon-title">Wait... Power Companies Don't Send Us Electricity?!</h1>
-            <p class="hero-subtitle">All my life I thought companies pumped "electricity juice" through empty wires into my house. <strong>Turns out, the electricity is already sitting inside your wires!</strong></strong></p>
-            <a href="#chapter-1" id="startBtn" class="btn btn-primary btn-big">Let's Find Out How!</a>
+  <button id="soundToggle" class="sound-pill" type="button" aria-pressed="true">
+    <span class="sound-icon" aria-hidden="true">🔊</span>
+    <span id="soundLabel">Sound ON</span>
+  </button>
+
+  <header class="sky-hero">
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <h1 class="cartoon-title">Wait... Power Companies Don't Send Us Electricity?!</h1>
+      <p class="hero-subtitle">
+        All my life I thought companies pumped electricity through empty wires into my house.
+        <strong>Turns out, the electricity is already sitting inside your wires!</strong>
+      </p>
+      <a href="#chapter-1" id="startBtn" class="btn btn-primary btn-big">Let's Find Out How! ↓</a>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- CHAPTER 1: MYTH VS REALITY -->
+    <section id="chapter-1" class="card">
+      <div class="chapter-tag">Chapter 1 · The Big Secret</div>
+      <h2>Where is the electricity hiding?</h2>
+      <p class="lead">
+        Most of us imagine empty water pipes, waiting for the electric company to pump
+        brand-new electricity into our wires. <strong>1. Pick a view</strong>, then <strong>2. flip the Wall Switch</strong> to test both!
+      </p>
+
+      <div class="myth-controls-grid" role="group" aria-label="Compare myth and reality">
+        <div class="control-box">
+          <span class="control-label">1. Pick View (Click to switch):</span>
+          <div class="control-buttons">
+            <button id="btnMyth" class="btn btn-toggle btn-myth" type="button">❌ Myth</button>
+            <button id="btnReality" class="btn btn-toggle btn-reality active" type="button">✅ Reality</button>
+          </div>
         </div>
-    </header>
-    <main class="container main-stack">
-    <div class="card">
-        <h2>Chapter 1: Myth vs Reality</h2>
-        <button id="btnMyth" class="btn btn-myth" type="button">Myth</button>
-        <button id="btnReality" class="btn btn-reality" type="button">Reality</button>
-        <button id="btnWallSwitch" class="btn btn-switch on" type="button">
+
+        <div class="control-box">
+          <span class="control-label">2. Wall Switch (Works with both):</span>
+          <button id="btnWallSwitch" class="btn btn-switch on" type="button" aria-pressed="true">
             <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-            <span id="switchLabel">Switch: ON</span>
+            <span>Switch: <strong id="wallSwitchText">ON</strong></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="canvasMyth" width="840" height="300" aria-label="Cartoon animation comparing empty-pipe myth with electrons already in the wire"></canvas>
+      </div>
+
+      <div id="mythCaption" class="callout callout-blue">
+        <strong>Reality (ON):</strong> The wire was already packed with <strong>electrons</strong>! Flipping the switch simply lets the power company's <strong>Voltage (Push)</strong> move them.
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: ATOMS & ELECTRONS -->
+    <section id="chapter-2" class="card">
+      <div class="chapter-tag">Chapter 2 · Zoom Inside the Wire</div>
+      <h2>Meet the tiny crowd inside copper</h2>
+      <p class="lead">
+        Every wire in your house is made of metal atoms (usually <strong>copper</strong>).
+        Each copper atom has a loose outer electron that loves to hop to its neighbor.
+        Try poking one electron and watch the chain reaction!
+      </p>
+
+      <div class="controls-bar">
+        <button id="btnNudge" class="btn btn-magenta" type="button">👉 Poke Left Electron!</button>
+        <button id="btnAutoPulse" class="btn btn-outline" type="button">
+          🔁 Keep Pushing: <span id="autoPulseText">OFF</span>
         </button>
+        <div class="status-pill">
+          Wire Mood: <strong id="atomMoodText">Lazy wiggling (No flow)</strong>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="canvasAtoms" width="840" height="270" aria-label="Cartoon copper atoms with electrons hopping from atom to atom"></canvas>
+      </div>
+
+      <p class="note-text">
+        💡 <strong>Why this matters:</strong> Because the wire is full from end to end (like a tube stuffed with marbles),
+        pushing one electron at the power plant instantly nudges an electron inside your bedroom lamp!
+      </p>
+    </section>
+
+    <!-- CHAPTER 3: WHAT POWER PLANTS ACTUALLY DO -->
+    <section id="chapter-3" class="card">
+      <div class="chapter-tag">Chapter 3 · The Power Plant</div>
+      <h2>So what do power plants actually make?</h2>
+      <p class="lead">
+        If electrons are already sitting in our wires, power plants aren't manufacturing electrons!
+        Instead, most power plants boil water into <strong>steam</strong> to spin a giant <strong>magnet</strong>.
+        That spinning magnet creates <strong>Voltage</strong>, which just means <strong>PUSH</strong>!
+      </p>
+
+      <div class="slider-panel">
+        <div class="slider-header">
+          <label for="steamSlider">🔥 Boiler Heat (Steam Pressure):</label>
+          <span id="steamReadout" class="value-badge">45% Steam</span>
+        </div>
+        <input id="steamSlider" type="range" min="0" max="100" value="45" />
+        <div class="slider-hints">
+          <span>0% (No steam, no spin)</span>
+          <span>50% (Steady push)</span>
+          <span>100% (Full blast!)</span>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="canvasPlant" width="840" height="330" aria-label="Cartoon steam power plant spinning a magnet to create voltage push"></canvas>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Turbine Spin</span>
+          <strong id="turbineStat" class="stat-value">Spinning</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Voltage (The Push)</span>
+          <strong id="voltageStat" class="stat-value">108 V</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">What's Sent to You?</span>
+          <strong class="stat-value">Push, NOT Electrons!</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: VOLTAGE VS CURRENT PLAYGROUND -->
+    <section id="chapter-4" class="card">
+      <div class="chapter-tag">Chapter 4 · Voltage = Push, Current = Flow</div>
+      <h2>Greater Voltage = Greater Current!</h2>
+      <p class="lead">
+        Play with the <strong>Voltage (Push)</strong> slider below! Watch how pushing harder makes the exact same electrons
+        rush faster through the wire (that speed/flow is called <strong>Current</strong>) and makes the appliance glow brighter.
+      </p>
+
+      <div class="playground-controls">
+        <div class="slider-panel flex-1">
+          <div class="slider-header">
+            <label for="voltageSlider">Voltage (How hard we push):</label>
+            <span id="voltageReadout" class="value-badge">90 V</span>
+          </div>
+          <input id="voltageSlider" type="range" min="0" max="240" value="90" />
+          <div class="slider-hints">
+            <span>0 V (Asleep)</span>
+            <span>120 V (Bright!)</span>
+            <span>240 V (Whoa, careful!)</span>
+          </div>
+        </div>
+
+        <div class="appliance-picker" role="group" aria-label="Choose an appliance">
+          <span class="picker-label">Plugged-in Gadget:</span>
+          <div class="picker-buttons">
+            <button class="btn btn-chip active" data-gadget="nightlight" type="button">🌙 Night Light</button>
+            <button class="btn btn-chip" data-gadget="lamp" type="button">💡 Desk Lamp</button>
+            <button class="btn btn-chip" data-gadget="toaster" type="button">🍞 Toaster</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="canvasPlayground" width="840" height="320" aria-label="Interactive voltage and current playground with cartoon electrons and glowing bulb"></canvas>
+      </div>
+
+      <div class="playground-footer">
+        <div id="playgroundFeedback" class="callout callout-green">
+          <strong>Strong Push (90 V):</strong> Greater Voltage pushes MORE electrons through every second, powering your Night Light!
+        </div>
+        <button id="btnResetBulb" class="btn btn-magenta hidden" type="button">
+          🔧 Replace Popped Gadget!
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: QUICK CHECK -->
+    <section id="chapter-5" class="card">
+      <div class="chapter-tag">Chapter 5 · Quick Brain Check</div>
+      <h2>So... what do we actually pay for?</h2>
+      <p class="lead">Test your new superpower! Tap the right answer for each question:</p>
+
+      <div id="quizContainer" class="quiz-list">
+        <div class="quiz-item" data-answer="b">
+          <p class="quiz-q">1. When you turn off your bedroom light, where do the electrons go?</p>
+          <div class="quiz-options">
+            <button class="btn btn-quiz" data-choice="a" type="button">They drain back to the power company</button>
+            <button class="btn btn-quiz" data-choice="b" type="button">They stay right inside the wire, just chilling</button>
+            <button class="btn btn-quiz" data-choice="c" type="button">They evaporate into the air</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item" data-answer="a">
+          <p class="quiz-q">2. Why do power plants boil water into steam to spin huge magnets?</p>
+          <div class="quiz-options">
+            <button class="btn btn-quiz" data-choice="a" type="button">To create Voltage (the push!) that shoves electrons</button>
+            <button class="btn btn-quiz" data-choice="b" type="button">To manufacture fresh new electrons from water</button>
+            <button class="btn btn-quiz" data-choice="c" type="button">To cool down the city's wires</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item" data-answer="c">
+          <p class="quiz-q">3. If a power plant pushes with MORE voltage, what happens to the current?</p>
+          <div class="quiz-options">
+            <button class="btn btn-quiz" data-choice="a" type="button">The electrons slow down</button>
+            <button class="btn btn-quiz" data-choice="b" type="button">Nothing changes</button>
+            <button class="btn btn-quiz" data-choice="c" type="button">More electrons rush faster (greater current!)</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Website design inspired by
+        <a href="https://explorables.hackclub.com/" target="_blank" rel="noopener noreferrer">Explorables</a>
+        · Made by <strong>Mayank Mahaur</strong>
+      </p>
     </div>
-    <div class="card">
-        <h2>Chapter 3 &amp; 4: Voltage = Push</h2>
-        <label for="voltageSlider">Voltage: <span id="voltageReadout">90 V</span></label><br />
-        <input id="voltageSlider" type="range" min="0" max="240" value="90" />
-    </div>
-    </main>
-    <footer class="site-footer"><div class="container"><p>Website design inspired by <a href="https://explorables.hackclub.com/" target="_blank" rel="noopener noreferrer">Explorables</a>· Made by <strong>Mayank Mahaur</strong></p></div></footer>
-    <script>
-        let mode = "reality";
-        let switchOn = true;
-        const wireStatus = document.getElementById("wireStatus");
-        const btnSwitch = document.getElementById("btnWallSwitch");
-        const switchLabel = document.getElementById("switchLabel");
-        const slider = document.getElementById("voltageSlider");
-        const readout = document.getElementById("voltageReadout");
-        const speedPreview = document.getElementById("speedPreview");
-        
-        function renderPrototype() {
-            switchLabel.textContent = switchOn ? "Switch: ON" : "Switch: OFF"
-            btnSwitch.classList.toggle("on", switchOn);
-            btnSwitch.classList.toggle("off", !switchOn);
-            if (mode == "myth"){
-                wireStatus.textContent = switchOn ? "Myth ON: Pumping yellow juice down and empty wire...." : "Myth OFF: Wire is totally empty!";}
-            else{
-                wireStatus.textContent = switchOn ? "Reality ON: Pushing electrons already packed inside the wire!" : "Reality OFF: Electrons stay right inside the wire, taking a nap.";
-            }
-        }
-        document.getElementById("btnMyth").onclick = () => {mode = "myth"; renderPrototype();};
-        document.getElementById("btnReality").onclick = () => {mode = "reality"; renderPrototype();};
-        btnSwitch.onclick = () => { switchOn = !switchOn; renderPrototype(); };
-        slider.oninput = () => {
-            const v = Number(slider.value);
-            readout.textContent = v + "V";
-            speedPreview.textContent = v === 0 ? "Current Speed: 0 (No push)" : v < 90 ? "Current Speed: Slow trickle" : v < 170 ? "Current Speed: Steady rush!" : "Current Speed: SUPER FAST!!";
-        };
-    </script>
+  </footer>
+
+  <script src="sound.js" defer></script>
+  <script src="scenes.js" defer></script>
 </body>
 </html>
